@@ -1,4 +1,4 @@
-package risk_tracker.src.main.domain;
+package main.domain;
 
 public record Trade(
         String id,

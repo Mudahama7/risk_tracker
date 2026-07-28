@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import risk_tracker.src.main.domain.Trade;
 
 public class CsvReader {
 
@@ -27,7 +28,7 @@ public class CsvReader {
 
     public Map<String, Double> readMarketPrices(String filePath) throws IOException {
         return Files.lines(Path.of(filePath))
-                .skip(1) // Saute l'en-tête
+                .skip(1)
                 .filter(line -> !line.isBlank())
                 .map(line -> line.split(","))
                 .collect(Collectors.toMap(
@@ -35,5 +36,5 @@ public class CsvReader {
                         tokens -> Double.parseDouble(tokens[1].trim())
                 ));
     }
-    
+
 }
