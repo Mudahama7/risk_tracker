@@ -1,5 +1,8 @@
 package main.consol_input_output;
+
 import main.domain.*;
+import java.util.List;
+import java.util.Map;
 
 public class Dashboard{
 
@@ -75,7 +78,8 @@ public class Dashboard{
         System.out.println("===================================================================");
     }
 
-    private static String generateProgressBar(double percentage) {
+    private static String generateProgressBar(double percentage)
+    {
         int totalBlocks = 30;
         int filledBlocks = (int) Math.round((percentage / 100.0) * totalBlocks);
 

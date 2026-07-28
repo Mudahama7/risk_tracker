@@ -1,13 +1,12 @@
 package main.consol_input_output;
 
 import java.util.Scanner;
+import java.lang.NumberFormatException;
 
 public class HomePage{
 
-    public static int homePage()
+    public static int homePage(Scanner inputGetter)
     {
-        Scanner inputGetter = new Scanner(System.in);
-
         System.out.println("\n\n===================================================================");
         System.out.println("\t\tPORTFOLIO RISK & P&L TRACKER");
         System.out.println("===================================================================");
@@ -18,16 +17,25 @@ public class HomePage{
         System.out.println("\t 3. I wanna save a new position buying");
         System.out.println("\t 4. Exit");
 
-        int userChoiceMenu = inputGetter.nextInt();
-        boolean isACorectChoice = verifyTheUserChoice(userChoiceMenu);
-        while(!isACorectChoice && !inputGetter.hasNextInt())
-        {
-            System.out.println("Please enter a valid option(1-3) or 4 for exit");
-            userChoiceMenu = inputGetter.nextInt();
-            isACorectChoice = verifyTheUserChoice(userChoiceMenu);
+        int userChoiceMenu = -1;
+        boolean isACorrectChoice = false;
+
+        while (!isACorrectChoice) {
+            System.out.print("\nYour choice: ");
+            String input = inputGetter.nextLine().trim();
+
+            try {
+                userChoiceMenu = Integer.parseInt(input);
+                isACorrectChoice = verifyTheUserChoice(userChoiceMenu);
+
+                if (!isACorrectChoice) {
+                    System.out.println("Please enter a valid option (1-3) or 4 for exit.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter a number (1-4).");
+            }
         }
 
-        inputGetter.close();
         return userChoiceMenu;
     }
 
@@ -51,4 +59,5 @@ public class HomePage{
 
         return false;
     }
+
 }

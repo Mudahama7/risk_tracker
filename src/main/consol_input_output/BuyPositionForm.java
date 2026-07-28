@@ -6,8 +6,7 @@ import java.util.Random;
 
 public class BuyPositionForm {
 
-    public static Trade fillTheForm() {
-        Scanner inputGetter = new Scanner(System.in);
+    public static Trade fillTheForm(Scanner inputGetter) {
 
         System.out.println("\n=== BUY NEW POSITION FORM ===");
 
@@ -31,17 +30,15 @@ public class BuyPositionForm {
         }
         double averageCost = inputGetter.nextDouble();
 
-        System.out.println("-> Position successfully created for " + symbol + "!");
-
         String id = generateShortCode();
-        inputGetter.close();
         return new Trade(id, symbol, sector, quantity, averageCost, "BUY");
     }
 
     private static String generateShortCode() {
         Random rand = new Random();
         int randomNumber = rand.nextInt(1000);
-        return String.format("%c%03d", "T", randomNumber);
+        String letter = "T";
+        return String.format("%s%03d", letter, randomNumber);
     }
 
 }

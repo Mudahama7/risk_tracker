@@ -1,12 +1,13 @@
 package main.consol_input_output;
 
 import java.util.Scanner;
+import java.util.Random;
+
 import main.domain.Trade;
 
 public class SellPositionForm {
 
-    public static Trade fillTheForm() {
-        Scanner inputGetter = new Scanner(System.in);
+    public static Trade fillTheForm(Scanner inputGetter) {
 
         System.out.println("\n=== SELL POSITION FORM ===");
 
@@ -22,6 +23,7 @@ public class SellPositionForm {
             inputGetter.next();
         }
         int quantity = inputGetter.nextInt();
+        inputGetter.nextLine();
 
         System.out.print("Enter selling price per unit ($): ");
         while (!inputGetter.hasNextDouble()) {
@@ -30,17 +32,15 @@ public class SellPositionForm {
         }
         double salePrice = inputGetter.nextDouble();
 
-        System.out.println("-> Sale order recorded successfully for " + symbol + "!");
-
         String id = generateShortCode();
-        inputGetter.close();
         return new Trade(id, symbol, sector, quantity, salePrice, "SELL");
     }
 
     private static String generateShortCode() {
         Random rand = new Random();
         int randomNumber = rand.nextInt(1000);
-        return String.format("%c%03d", "T", randomNumber);
+        String letter = "T";
+        return String.format("%s%03d", letter, randomNumber);
     }
 
 }
