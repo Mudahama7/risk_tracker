@@ -10,8 +10,9 @@ import main.domain.Trade;
 
 public class CsvReader {
 
-    public List<Trade> readTrades(String filePath) throws IOException {
-        return Files.lines(Path.of(filePath))
+    public List<Trade> readTrades() throws IOException {
+        Path path = Path.of("src/resources/trades.csv");
+        return Files.lines(path)
                 .skip(1)
                 .filter(line -> !line.isBlank())
                 .map(line -> line.split(","))
@@ -26,8 +27,9 @@ public class CsvReader {
                 .collect(Collectors.toList());
     }
 
-    public Map<String, Double> readMarketPrices(String filePath) throws IOException {
-        return Files.lines(Path.of(filePath))
+    public Map<String, Double> readMarketPrices() throws IOException {
+        Path path = Path.of("src/resources/market_prices.csv");
+        return Files.lines(path)
                 .skip(1)
                 .filter(line -> !line.isBlank())
                 .map(line -> line.split(","))

@@ -3,19 +3,28 @@ package main;
 import main.consol_input_output.*;
 import main.domain.*;
 import main.service.*;
+import main.util.CsvReader;
 
+import java.util.Map;
+import java.util.List;
 import java.util.Scanner;
+import java.io.IOException;
 
 public class Main{
 
-    public static void main(String[] args)
+    public static void main(String[] args) throws IOException
     {
+        CsvReader csvReader = new CsvReader();
         Scanner globalInputGetter = new Scanner(System.in);
 
         TradeService tradeService = new TradeService();
+        PositionService positionService = new PositionService();
 
-        int choiceMenu;
-        choiceMenu = HomePage.homePage(globalInputGetter);
+        List<Position> positions = positionService.loadPositions(tradeService.loadTrades());
+        Map<String, Double> currentPrices = csvReader.readMarketPrices();
+
+        int choiceMenu = 0;
+        // choiceMenu = HomePage.homePage(globalInputGetter);
 
         switch (choiceMenu) {
             case 1:
