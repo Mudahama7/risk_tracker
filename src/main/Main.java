@@ -19,9 +19,14 @@ public class Main{
 
         TradeService tradeService = new TradeService();
         PositionService positionService = new PositionService();
+        ProfitAndLossService profitAndLossService = new ProfitAndLossService();
 
         List<Position> positions = positionService.loadPositions(tradeService.loadTrades());
         Map<String, Double> currentPrices = csvReader.readMarketPrices();
+
+        ProfitAndLoss profitAndLoss = profitAndLossService.calculateProfitAndLoss(positions, currentPrices, tradeService.loadTrades());
+        Map<String, Double> sectorExposure = positionService.calculateSectorExposure(positions, currentPrices);
+        RiskMetrics riskMetrics = positionService.calculateRiskMetrics(positions, currentPrices);
 
         int choiceMenu = 0;
         // choiceMenu = HomePage.homePage(globalInputGetter);
