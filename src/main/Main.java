@@ -23,8 +23,8 @@ public class Main{
 
         List<Position> positions = positionService.loadPositions(tradeService.loadTrades());
         Map<String, Double> currentPrices = csvReader.readMarketPrices();
-
         ProfitAndLoss profitAndLoss = profitAndLossService.calculateProfitAndLoss(positions, currentPrices, tradeService.loadTrades());
+
         Map<String, Double> sectorExposure = positionService.calculateSectorExposure(positions, currentPrices);
         RiskMetrics riskMetrics = positionService.calculateRiskMetrics(positions, currentPrices);
 

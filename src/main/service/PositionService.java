@@ -24,13 +24,15 @@ public class PositionService {
                 .stream()
                 .toList();
     }
+
     private record PositionAccumulator(
             String symbol,
             String sector,
             int totalQuantity,
             double totalBuyCost,
             int totalBuyQuantity
-    ) {
+    )
+    {
         static final PositionAccumulator ZERO = new PositionAccumulator(null, null, 0, 0.0, 0);
 
         static PositionAccumulator fromTrade(Trade trade) {
@@ -59,5 +61,23 @@ public class PositionService {
             double averageCost = (totalBuyQuantity > 0) ? (totalBuyCost / totalBuyQuantity) : 0.0;
             return new Position(symbol, sector, totalQuantity, averageCost);
         }
+    }
+
+    public Map<String, Double> calculateSectorExposure(
+            List<Position> positions,
+            Map<String, Double> currentPrices
+    ) {
+        return positions.stream()
+                .filter(position -> position.totalQuantity() > 0)
+                .collect(Collectors.groupingBy(
+                        position -> position.sector() != null ? position.sector() : "UNKNOWN",
+                        Collectors.summingDouble(position -> {
+                            double price = currentPrices.getOrDefault(
+                                    position.symbol(),
+                                    position.averageCost()
+                            );
+                            return position.totalQuantity() * price;
+                        })
+                ));
     }
 }
