@@ -24,16 +24,21 @@ public class Main{
         List<Position> positions = positionService.loadPositions(tradeService.loadTrades());
         Map<String, Double> currentPrices = csvReader.readMarketPrices();
         ProfitAndLoss profitAndLoss = profitAndLossService.calculateProfitAndLoss(positions, currentPrices, tradeService.loadTrades());
-
         Map<String, Double> sectorExposure = positionService.calculateSectorExposure(positions, currentPrices);
         RiskMetrics riskMetrics = positionService.calculateRiskMetrics(positions, currentPrices);
 
         int choiceMenu = 0;
-        // choiceMenu = HomePage.homePage(globalInputGetter);
+        choiceMenu = HomePage.homePage(globalInputGetter);
 
         switch (choiceMenu) {
             case 1:
-                // Dashboard.printCurrentSituation();
+                Dashboard.printCurrentSituation(
+                        positions,
+                        currentPrices,
+                        profitAndLoss,
+                        sectorExposure,
+                        riskMetrics
+                );
                 break;
             case 2:
                 Trade stockSold = SellPositionForm.fillTheForm(globalInputGetter);

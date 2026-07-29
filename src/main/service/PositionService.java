@@ -66,7 +66,8 @@ public class PositionService {
     public Map<String, Double> calculateSectorExposure(
             List<Position> positions,
             Map<String, Double> currentPrices
-    ) {
+    )
+    {
         return positions.stream()
                 .filter(position -> position.totalQuantity() > 0)
                 .collect(Collectors.groupingBy(
@@ -79,5 +80,36 @@ public class PositionService {
                             return position.totalQuantity() * price;
                         })
                 ));
+    }
+
+    public RiskMetrics calculateRiskMetrics(
+            List<Position> positions,
+            Map<String, Double> currentPrices
+    ) {
+        List<Position> activePositions = positions.stream()
+                .filter(p -> p.totalQuantity() > 0)
+                .toList();
+
+        if (activePositions.isEmpty()) {
+            return new RiskMetrics(0.0, 0.0, 0.0);
+        }
+
+        double totalCostBasis = 0.0;
+        double totalCurrentValue = 0.0;
+
+        for (Position pos : activePositions) {
+            double price = currentPrices.getOrDefault(pos.symbol(), pos.averageCost());
+
+            totalCostBasis += pos.totalQuantity() * pos.averageCost();
+            totalCurrentValue += pos.totalQuantity() * price;
+        }
+
+        double peak = Math.max(totalCostBasis, totalCurrentValue);
+        double trough = Math.min(totalCostBasis, totalCurrentValue);
+
+        // Drawdown = (Peak - Trough) / Peak
+        double maxDrawdown = (peak > 0) ? ((peak - trough) / peak) * 100.0 : 0.0;
+
+        return new RiskMetrics(peak, trough, maxDrawdown);
     }
 }
