@@ -1,6 +1,8 @@
 package main.service;
 
-import main.domain;
+import main.domain.*;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class ProfitAndLossService{
 

@@ -2,8 +2,7 @@ package main.service;
 
 import java.util.*;
 import java.util.stream.Collectors;
-import main.domain.Position;
-import main.domain.Trade;
+import main.domain.*;
 
 public class PositionService {
 
